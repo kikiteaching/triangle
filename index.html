@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三角形家族的秘密關係 - eSmart 2.0 互動白板</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #fefef6; /* 奶油暖黃底色 */
+    }
+    
+    /* 手繪卡通粗邊框與立體陰影 */
+    .cartoon-border {
+      border: 4px solid #4a3728;
+    }
+    
+    .cartoon-card {
+      border: 3px solid #4a3728;
+      box-shadow: 4px 4px 0px #4a3728;
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      background-color: white;
+    }
+    
+    .cartoon-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #4a3728;
+    }
+    
+    .cartoon-btn {
+      border: 3px solid #4a3728;
+      box-shadow: 3px 3px 0px #4a3728;
+      transition: all 0.15s ease;
+    }
+    
+    .cartoon-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px #4a3728;
+    }
+    
+    .letter-open {
+      animation: unfold 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    
+    @keyframes unfold {
+      0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    
+    .shake {
+      animation: shake 0.3s ease;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    
+    .particle {
+      position: absolute;
+      pointer-events: none;
+      animation: bang 0.8s ease-out forwards;
+    }
+    
+    @keyframes bang {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+    }
+    
+    .venn-transition {
+      transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-[#4a3728] flex flex-col justify-between select-none">
+
+  <!-- 頂部導航欄 -->
+  <header class="bg-[#ffde6a] border-b-4 border-[#4a3728] px-6 py-3 flex justify-between items-center shadow-sm z-10">
+    <div class="flex items-center space-x-3">
+      <span class="bg-[#ff7675] text-white font-black px-3 py-1 rounded-full border-2 border-[#4a3728] text-sm shadow-sm">EPH</span>
+      <h1 class="text-xl font-extrabold text-[#4a3728] tracking-wider">eSmart 2.0 互動教學平台</h1>
+    </div>
+    <div class="flex items-center space-x-4">
+      <span class="bg-[#a29bfe] text-[#4a3728] border-2 border-[#4a3728] px-4 py-1 rounded-full text-xs font-black shadow-sm">
+        真鐸學校 小三信班 🏫
+      </span>
+      <span class="text-sm font-bold text-[#4a3728]">單元 3S2: 三角形之間的關係</span>
+    </div>
+  </header>
+
+  <!-- 主容器 -->
+  <main class="container mx-auto px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+    
+    <!-- 左側：教學步驟與控制台 -->
+    <div class="lg:col-span-4 bg-white rounded-3xl cartoon-border p-5 flex flex-col justify-between shadow-md">
+      <div>
+        <h2 class="text-md font-black text-[#4a3728] border-b-4 border-[#4a3728] pb-3 mb-4 flex items-center">
+          <span class="mr-2 text-2xl">📐</span>
+          三角形家族的秘密關係
+        </h2>
+        
+        <!-- 步驟按鈕組 -->
+        <div class="space-y-2.5">
+          <button onclick="switchStep(1)" id="btn-step-1" class="w-full text-left p-3 rounded-2xl border-4 border-[#4a3728] bg-[#ffeaa7] transition-all">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-black text-slate-500 tracking-wider">第一部分</span>
+              <span class="text-[10px] bg-[#ff7675] text-white border-2 border-[#4a3728] px-2 py-0.5 rounded-full font-black">引起動機</span>
+            </div>
+            <p class="font-extrabold text-[#4a3728] mt-1 text-xs">特徵配對與挑戰來信 ✉️</p>
+          </button>
+
+          <button onclick="switchStep(2)" id="btn-step-2" class="w-full text-left p-3 rounded-2xl border-2 border-[#4a3728] hover:bg-slate-50 transition-all">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-black text-slate-500 tracking-wider">第二部分</span>
+              <span class="text-[10px] bg-[#55efc4] text-[#4a3728] border-2 border-[#4a3728] px-2 py-0.5 rounded-full font-black">發展探索一</span>
+            </div>
+            <p class="font-bold text-slate-700 mt-1 text-xs">等邊 ⊂ 等腰 秘密關係解鎖</p>
+          </button>
+
+          <button onclick="switchStep(3)" id="btn-step-3" class="w-full text-left p-3 rounded-2xl border-2 border-[#4a3728] hover:bg-slate-50 transition-all">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-black text-slate-500 tracking-wider">第三部分</span>
+              <span class="text-[10px] bg-[#ff7675] text-white border-2 border-[#4a3728] px-2 py-0.5 rounded-full font-black">鞏固一</span>
+            </div>
+            <p class="font-bold text-slate-700 mt-1 text-xs">挑戰大反思：等腰 ≠ 等邊？</p>
+          </button>
+
+          <button onclick="switchStep(4)" id="btn-step-4" class="w-full text-left p-3 rounded-2xl border-2 border-[#4a3728] hover:bg-slate-50 transition-all">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-black text-slate-500 tracking-wider">第四部分</span>
+              <span class="text-[10px] bg-[#ffeaa7] text-[#4a3728] border-2 border-[#4a3728] px-2 py-0.5 rounded-full font-black">發展探索二</span>
+            </div>
+            <p class="font-bold text-slate-700 mt-1 text-xs">等腰直角 ⊂ 等腰 秘密歸家</p>
+          </button>
+
+          <button onclick="switchStep(5)" id="btn-step-5" class="w-full text-left p-3 rounded-2xl border-2 border-[#4a3728] hover:bg-slate-50 transition-all">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-black text-slate-500 tracking-wider">第五部分</span>
+              <span class="text-[10px] bg-[#ff7675] text-white border-2 border-[#4a3728] px-2 py-0.5 rounded-full font-black">鞏固二</span>
+            </div>
+            <p class="font-bold text-slate-700 mt-1 text-xs">邏輯大偵探：特徵再碰撞</p>
+          </button>
+
+          <button onclick="switchStep(6)" id="btn-step-6" class="w-full text-left p-3 rounded-2xl border-2 border-[#4a3728] hover:bg-slate-50 transition-all">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-black text-slate-500 tracking-wider">第六部分</span>
+              <span class="text-[10px] bg-[#a29bfe] text-[#4a3728] border-2 border-[#4a3728] px-2 py-0.5 rounded-full font-black">總結延伸</span>
+            </div>
+            <p class="font-bold text-slate-700 mt-1 text-xs">密碼歌謠與家族樹狀圖 🌳</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- 導學小貼士 -->
+      <div class="mt-4 bg-[#f1f2f6] border-4 border-[#4a3728] rounded-2xl p-4 shadow-sm text-[#4a3728]">
+        <h4 class="font-black text-xs flex items-center">
+          <span class="mr-1 text-base">🏫</span>
+          真鐸信班・名師提示
+        </h4>
+        <p id="teaching-tip" class="text-[11px] mt-1.5 leading-relaxed font-bold">
+          一邊引導學生做三角形名稱與圖形的連連看，複習已有知識。配對完成後解鎖挑戰信，帶出「真鐸學校小三信班」包含關係！
+        </p>
+      </div>
+    </div>
+
+    <!-- 右側：主演示區 -->
+    <div id="canvas-area" class="lg:col-span-8 bg-white rounded-3xl cartoon-border p-5 flex flex-col justify-between shadow-md relative overflow-hidden">
+      
+      <!-- 頂部動態標題 -->
+      <div class="border-b-4 border-[#4a3728] pb-3 mb-4 flex justify-between items-center">
+        <div>
+          <span class="text-[10px] font-black text-[#ff7675] uppercase tracking-widest block mb-0.5">SHAPE KINGDOM WORKSPACE</span>
+          <h3 id="panel-title" class="text-xl font-black text-[#4a3728]">第一部分：重溫與引起動機</h3>
+        </div>
+        <div id="step-badge" class="bg-[#ffde6a] text-[#4a3728] border-2 border-[#4a3728] text-[10px] px-2.5 py-1 rounded-full font-black shadow-sm">
+          第一階段：引起動機
+        </div>
+      </div>
+
+      <!-- 核心內容卡片區 -->
+      <div class="flex-grow flex flex-col justify-center items-center py-1 min-h-[460px]">
+        
+        <!-- ==================== STEP 1 內容：重溫配對 + 挑戰信 + 生活溫氏圖 ==================== -->
+        <div id="content-step-1" class="w-full flex flex-col items-center space-y-4">
+          
+          <div id="recap-story" class="w-full bg-[#fefbf0] border-4 border-[#ffde6a] rounded-2xl p-3 text-center cartoon-border">
+            <p class="font-bold text-sm leading-relaxed text-[#4a3728]">
+              「小三信班的同學們，大家好！上堂課我們認識了三角形家族的五位好朋友，誰還記得他們的名稱？」👉 <span class="text-[#ff7675] font-black">請大家動動手指完成連連看，複習一下吧！</span>
+            </p>
+          </div>
+
+          <!-- 配對狀態條 -->
+          <div id="recap-match-bar" class="w-full bg-[#f1f2f6] border-2 border-[#4a3728] rounded-xl p-2 flex justify-between items-center text-xs font-black">
+            <div class="flex items-center space-x-2">
+              <span class="text-lg">🎯</span>
+              <span>配對進度：已成功 <span id="match-score" class="text-[#ff7675] text-sm">0</span> / 5 組</span>
+            </div>
+            <div id="lock-status" class="flex items-center space-x-1.5 text-[#ff7675]">
+              <span>🔒 挑戰信未解鎖</span>
+            </div>
+          </div>
+
+          <!-- 遊戲主體 -->
+          <div id="game-container" class="w-full grid grid-cols-2 gap-4">
+            <!-- 左列：圖形卡片 -->
+            <div class="space-y-2 flex flex-col justify-around">
+              <span class="text-[10px] font-black text-[#4a3728] text-center block bg-[#ffde6a] py-0.5 border-2 border-[#4a3728] rounded-lg">點擊圖形 📐</span>
+              
+              <!-- 1. 直角 -->
+              <div onclick="selectCard('shape', 'right-angle', this)" class="cartoon-card cursor-pointer bg-sky-50 rounded-xl p-1 flex justify-center items-center h-12">
+                <svg class="h-10 w-24" viewBox="0 0 100 60">
+                  <polygon points="20,10 20,50 80,50" fill="#74b9ff" stroke="#4a3728" stroke-width="2.5" />
+                  <polygon points="20,42 28,42 28,50" fill="none" stroke="#4a3728" stroke-width="1.5" />
+                </svg>
+              </div>
+              <!-- 2. 等腰 -->
+              <div onclick="selectCard('shape', 'isosceles', this)" class="cartoon-card cursor-pointer bg-rose-50 rounded-xl p-1 flex justify-center items-center h-12">
+                <svg class="h-10 w-24" viewBox="0 0 100 60">
+                  <polygon points="50,10 25,50 75,50" fill="#ff7675" stroke="#4a3728" stroke-width="2.5" />
+                  <!-- 等腰小短線 (Tick marks) -->
+                  <line x1="33" y1="30" x2="41" y2="28" stroke="#4a3728" stroke-width="2" />
+                  <line x1="59" y1="28" x2="67" y2="30" stroke="#4a3728" stroke-width="2" />
+                </svg>
+              </div>
+              <!-- 3. 等邊 -->
+              <div onclick="selectCard('shape', 'equilateral', this)" class="cartoon-card cursor-pointer bg-emerald-50 rounded-xl p-1 flex justify-center items-center h-12">
+                <svg class="h-10 w-24" viewBox="0 0 100 60">
+                  <polygon points="50,10 27,50 73,50" fill="#55efc4" stroke="#4a3728" stroke-width="2.5" />
+                  <!-- 等邊小短線 -->
+                  <line x1="34" y1="29" x2="42" y2="31" stroke="#4a3728" stroke-width="2" />
+                  <line x1="58" y1="31" x2="66" y2="29" stroke="#4a3728" stroke-width="2" />
+                  <line x1="50" y1="46" x2="50" y2="54" stroke="#4a3728" stroke-width="2" />
+                </svg>
+              </div>
+              <!-- 4. 等腰直角 -->
+              <div onclick="selectCard('shape', 'isosceles-right', this)" class="cartoon-card cursor-pointer bg-amber-50 rounded-xl p-1 flex justify-center items-center h-12">
+                <svg class="h-10 w-24" viewBox="0 0 100 60">
+                  <polygon points="30,10 30,50 70,50" fill="#ffeaa7" stroke="#4a3728" stroke-width="2.5" />
+                  <polygon points="30,42 38,42 38,50" fill="none" stroke="#4a3728" stroke-width="1.5" />
+                  <!-- 等腰直角小短線 -->
+                  <line x1="26" y1="30" x2="34" y2="30" stroke="#4a3728" stroke-width="2" />
+                  <line x1="50" y1="46" x2="50" y2="54" stroke="#4a3728" stroke-width="2" />
+                </svg>
+              </div>
+              <!-- 5. 不等邊 -->
+              <div onclick="selectCard('shape', 'scalene', this)" class="cartoon-card cursor-pointer bg-purple-50 rounded-xl p-1 flex justify-center items-center h-12">
+                <svg class="h-10 w-24" viewBox="0 0 100 60">
+                  <polygon points="15,20 40,50 90,40" fill="#a29bfe" stroke="#4a3728" stroke-width="2.5" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右列：名稱卡片 -->
+            <div class="space-y-2 flex flex-col justify-around">
+              <span class="text-[10px] font-black text-[#4a3728] text-center block bg-[#ffde6a] py-0.5 border-2 border-[#4a3728] rounded-lg">點擊配對名稱 📝</span>
+              
+              <div onclick="selectCard('name', 'scalene', this)" class="cartoon-card cursor-pointer bg-white rounded-xl h-12 flex items-center justify-center font-black text-xs">不等邊三角形</div>
+              <div onclick="selectCard('name', 'right-angle', this)" class="cartoon-card cursor-pointer bg-white rounded-xl h-12 flex items-center justify-center font-black text-xs">直角三角形</div>
+              <div onclick="selectCard('name', 'isosceles-right', this)" class="cartoon-card cursor-pointer bg-white rounded-xl h-12 flex items-center justify-center font-black text-xs">等腰直角三角形</div>
+              <div onclick="selectCard('name', 'isosceles', this)" class="cartoon-card cursor-pointer bg-white rounded-xl h-12 flex items-center justify-center font-black text-xs">等腰三角形</div>
+              <div onclick="selectCard('name', 'equilateral', this)" class="cartoon-card cursor-pointer bg-white rounded-xl h-12 flex items-center justify-center font-black text-xs">等邊三角形</div>
+            </div>
+          </div>
+
+          <!-- 解鎖神秘挑戰信 -->
+          <div id="envelope-section" class="hidden w-full flex-col items-center justify-center space-y-3 py-2">
+            <div class="flex items-center space-x-1.5 text-[#4a3728] font-black text-xs animate-bounce">
+              <span>✉️ 哇！配對成功！圖形國王的挑戰信送達！點擊火漆印章拆信 👑</span>
+            </div>
+            
+            <div id="envelope" onclick="openLetter()" class="w-56 h-32 bg-[#ff7675] border-4 border-[#4a3728] rounded-2xl relative shadow-md cursor-pointer hover:scale-105 transition-transform flex items-center justify-center">
+              <div class="absolute top-0 left-0 right-0 h-0 border-t-[55px] border-t-[#d63031] border-x-[108px] border-x-transparent rounded-t-xl pointer-events-none"></div>
+              <div class="absolute w-10 h-10 rounded-full bg-[#f5cd79] border-4 border-[#4a3728] flex items-center justify-center font-black text-lg shadow-md z-10 animate-pulse">👑</div>
+              <div class="absolute bottom-2 text-white font-black text-[10px] tracking-wider">真鐸學校小三信班 啟</div>
+            </div>
+
+            <!-- 信箋展開 (恢復 Chiikawa 圖片風格) -->
+            <div id="letter-content" class="hidden w-full max-w-md bg-[#fefdf0] border-4 border-[#4a3728] rounded-3xl p-5 shadow-xl relative letter-open flex flex-col items-center">
+              <img src="http://googleusercontent.com/image_generation_content/325" alt="圖形王國挑戰信" class="w-full object-contain rounded-xl border-2 border-[#4a3728] mb-3 bg-white">
+              
+              <div class="w-full mt-2 flex justify-between items-center border-t-2 border-dashed border-[#4a3728] pt-3">
+                <span class="text-[10px] font-black text-slate-500">咿～ (能不能用圖來表達關係呢?)</span>
+                <button onclick="goToVennAnalogy()" class="cartoon-btn bg-[#a29bfe] text-[#4a3728] font-black text-xs px-3 py-1.5 rounded-xl">
+                  接受國王挑戰！ ➔
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 生活化溫氏圖包含類比 -->
+          <div id="venn-analogy-section" class="hidden w-full flex-col md:flex-row items-center justify-around gap-4 py-2">
+            <div class="text-center md:text-left space-y-2.5 max-w-xs">
+              <span class="bg-[#a29bfe] text-[#4a3728] text-[10px] font-black px-2 py-0.5 rounded-full border-2 border-[#4a3728]">
+                生活化包含關係 🏫
+              </span>
+              <p class="text-xs text-slate-700 font-extrabold leading-relaxed">
+                「你們是<span class="text-indigo-600 font-black">真鐸學校小三信班</span>的學生，那你們一定是<span class="text-indigo-600 font-black">真鐸學校</span>的學生嗎？」
+              </p>
+              
+              <div class="flex space-x-2 justify-center md:justify-start">
+                <button onclick="triggerVennClass(true)" class="cartoon-btn bg-emerald-400 hover:bg-emerald-500 text-white text-[11px] font-black px-3 py-1.5 rounded-lg">
+                  舉手回答：是！🙋‍♂️
+                </button>
+                <button onclick="triggerVennClassWrong()" class="cartoon-btn bg-rose-400 hover:bg-rose-500 text-white text-[11px] font-black px-3 py-1.5 rounded-lg">
+                  不是
+                </button>
+              </div>
+
+              <div id="venn-follow-up" class="hidden bg-amber-50 p-2 rounded-xl border-2 border-dashed border-amber-300">
+                <p class="text-[11px] text-slate-700 font-bold leading-relaxed">
+                  <span class="text-[#ff7675] font-black">追問：</span>「如果有人是真鐸學校學生，他一定是小三信班學生嗎？」
+                  <br>👉 <span class="font-extrabold text-indigo-700">不一定，可能是其他班！</span>
+                </p>
+                <p class="text-[10px] text-slate-500 mt-1">
+                  大圈圈包含了小圈圈！這圖叫作 <span class="font-black text-indigo-600">溫氏圖</span>！
+                </p>
+              </div>
+            </div>
+            
+            <div class="relative w-56 h-56 flex justify-center items-center bg-[#fafaf5] rounded-3xl border-4 border-[#4a3728] shadow-inner overflow-hidden">
+              <div class="absolute w-44 h-44 rounded-full bg-indigo-100/70 border-4 border-indigo-400 flex items-start justify-center pt-3 venn-transition" id="venn-big">
+                <span class="text-[10px] font-black text-indigo-950">真鐸學校學生 (大圈)</span>
+              </div>
+              <div class="absolute w-24 h-24 rounded-full bg-white border-4 border-dashed border-slate-300 flex items-center justify-center venn-transition" id="venn-small" style="transform: translate(50px, 50px);">
+                <span class="text-[10px] font-black text-slate-400 text-center" id="venn-small-text">小三信班?</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ==================== STEP 2 內容：等邊 ⊂ 等腰 ==================== -->
+        <div id="content-step-2" class="w-full hidden flex flex-col items-center space-y-4">
+          
+          <div class="w-full bg-[#f6faf6] border-4 border-[#55efc4] rounded-2xl p-2.5 text-center cartoon-border">
+            <h4 class="font-black text-xs text-[#4a3728]">
+              🔑 任務 1 解鎖：『等邊三角形，到底是不是等腰三角形的一種？』
+            </h4>
+          </div>
+
+          <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <!-- 左側：幾何與探究按鈕 -->
+            <div class="space-y-2 bg-slate-50 p-2.5 rounded-2xl border-2 border-[#4a3728]">
+              <span class="text-[10px] font-black text-slate-500 block text-center">📐 動態三角形性質探索</span>
+              
+              <div class="flex justify-around items-center bg-white p-2 rounded-xl border border-slate-200">
+                <div class="flex flex-col items-center relative">
+                  <svg class="w-20 h-20" viewBox="0 0 100 100">
+                    <polygon points="50,15 20,80 80,80" fill="#fee2e2" stroke="#4a3728" stroke-width="2.5" />
+                    <line id="iso-left" x1="50" y1="15" x2="20" y2="80" stroke="transparent" stroke-width="4" />
+                    <line id="iso-right" x1="50" y1="15" x2="80" y2="80" stroke="transparent" stroke-width="4" />
+                    <line x1="31" y1="46" x2="39" y2="49" stroke="#4a3728" stroke-width="2" />
+                    <line x1="61" y1="49" x2="69" y2="46" stroke="#4a3728" stroke-width="2" />
+                    <text x="50" y="94" text-anchor="middle" font-size="8" fill="#4a3728" font-weight="bold">等腰三角形</text>
+                  </svg>
+                </div>
+
+                <div class="flex flex-col items-center">
+                  <svg class="w-20 h-20" viewBox="0 0 100 100">
+                    <polygon points="50,15 20,67 80,67" fill="#e0f2fe" stroke="#4a3728" stroke-width="2.5" />
+                    <line id="equi-left" x1="50" y1="15" x2="20" y2="67" stroke="transparent" stroke-width="4" />
+                    <line id="equi-right" x1="50" y1="15" x2="80" y2="67" stroke="transparent" stroke-width="4" />
+                    <line id="equi-bottom" x1="20" y1="67" x2="80" y2="67" stroke="transparent" stroke-width="4" />
+                    <line x1="31" y1="40" x2="39" y2="42" stroke="#4a3728" stroke-width="2" />
+                    <line x1="61" y1="42" x2="69" y2="40" stroke="#4a3728" stroke-width="2" />
+                    <line x1="50" y1="63" x2="50" y2="71" stroke="#4a3728" stroke-width="2" />
+                    <text x="50" y="86" text-anchor="middle" font-size="8" fill="#4a3728" font-weight="bold">等邊三角形</text>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 text-[10px]">
+                <button onclick="highlightIsoSides()" class="cartoon-btn bg-[#ff7675] text-white p-1.5 rounded-lg font-bold">Q1: 重溫等腰特徵 🔍</button>
+                <button onclick="highlightEquiSides()" class="cartoon-btn bg-[#54a0ff] text-white p-1.5 rounded-lg font-bold">Q2: 等邊符合嗎? 🤔</button>
+              </div>
+            </div>
+
+            <div class="space-y-2 flex flex-col justify-between">
+              <button id="btn-show-table-2" onclick="revealTable(2)" class="cartoon-btn w-full bg-[#a29bfe] text-[#4a3728] text-xs font-black py-4 rounded-xl">
+                📊 展開「等邊 vs 等腰」性質對比表
+              </button>
+
+              <div id="table-container-2" class="hidden">
+                <table class="w-full text-[11px] text-left border-2 border-[#4a3728] rounded-xl overflow-hidden shadow-sm">
+                  <thead class="bg-[#f1f2f6] font-black border-b-2 border-[#4a3728]">
+                    <tr>
+                      <th class="p-1 border-r border-[#4a3728]">性質</th>
+                      <th class="p-1 border-r border-[#4a3728] text-center">等腰</th>
+                      <th class="p-1 text-center bg-sky-50">等邊</th>
+                    </tr>
+                  </thead>
+                  <tbody class="font-bold text-slate-700">
+                    <tr class="border-b border-[#4a3728]" id="property-row-1">
+                      <td class="p-1.5 border-r border-[#4a3728]">有兩條邊長度相等</td>
+                      <td class="p-1.5 border-r border-[#4a3728] text-center text-emerald-600 font-extrabold">✓</td>
+                      <td class="p-1.5 text-center text-emerald-600 font-extrabold bg-sky-50/50">✓</td>
+                    </tr>
+                    <tr id="property-row-2">
+                      <td class="p-1.5 border-r border-[#4a3728]">三條邊長度都相等</td>
+                      <td class="p-1.5 border-r border-[#4a3728] text-center text-slate-400">✗</td>
+                      <td id="equi-extra-cell" class="p-1.5 text-center text-emerald-600 font-extrabold bg-sky-50/50 transition-colors">✓ (多了這項!)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="bg-amber-50 p-2 rounded-xl border-2 border-dashed border-amber-300 text-center">
+                <p class="text-[11px] font-bold text-slate-700 leading-snug">
+                  等邊三角形完全符合等腰「兩邊相等」特徵！
+                  <br><span class="text-indigo-600 font-black">小結：所有等邊三角形都是等腰三角形！</span>
+                </p>
+                <button id="drag-to-venn" onclick="animateEquiToIsoVenn()" class="cartoon-btn bg-[#ffde6a] text-[10px] font-black px-4 py-1 mt-1.5 rounded-xl">
+                  動畫演示：等邊圈圈拖進等腰家族！ ⊂
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="step2-venn-area" class="hidden w-full flex justify-center items-center py-1">
+            <div class="relative w-64 h-36 flex justify-center items-center bg-[#fafaf5] rounded-2xl border-4 border-[#4a3728] shadow-inner overflow-hidden">
+              <div class="absolute w-40 h-40 rounded-full bg-emerald-100/50 border-4 border-emerald-500 flex items-start justify-center pt-2">
+                <span class="text-[10px] font-black text-emerald-950">等腰三角形 (大圈)</span>
+              </div>
+              <div id="venn-equi-circle" class="absolute w-18 h-18 rounded-full bg-white border-4 border-emerald-400 flex items-center justify-center shadow-md venn-transition animate-bounce" style="transform: translate(60px, 40px);">
+                <span class="text-[9px] font-black text-emerald-700 text-center">等邊<br>三角形</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ==================== STEP 3 內容：鞏固一 判斷題 ==================== -->
+        <div id="content-step-3" class="w-full hidden flex flex-col items-center justify-center space-y-4">
+          <div class="w-full bg-[#fff9db] border-4 border-[#ffde6a] rounded-2xl p-3 text-center cartoon-border">
+            <h4 class="font-black text-sm text-[#4a3728]">
+              🌟 邏輯小偵探：請判定以下句子是否正確！
+            </h4>
+          </div>
+
+          <div class="w-full grid grid-cols-1 gap-4 max-w-lg">
+            <!-- 題目一 -->
+            <div class="bg-white rounded-2xl border-2 border-[#4a3728] p-3 flex flex-col">
+              <div class="flex justify-between items-center">
+                <span class="bg-indigo-100 text-indigo-800 text-[10px] font-black px-2 py-0.5 rounded-md">判斷 1</span>
+                <div class="flex space-x-2">
+                  <button onclick="checkQ3(1, true, this)" class="cartoon-btn bg-[#55efc4] text-white text-xs font-black px-4 py-1.5 rounded-xl">⭕ 正確</button>
+                  <button onclick="checkQ3(1, false, this)" class="cartoon-btn bg-[#ff7675] text-white text-xs font-black px-4 py-1.5 rounded-xl">❌ 錯</button>
+                </div>
+              </div>
+              <p class="font-extrabold text-sm text-[#4a3728] mt-2">「等邊三角形具備了等腰三角形的一項性質。」</p>
+              
+              <div id="q3-1-explanation" class="hidden mt-3 bg-slate-50 p-2 rounded-lg border border-slate-200 text-[11px] text-slate-600 font-bold leading-relaxed">
+                <span class="text-emerald-600 font-black">🟢 恭喜答對！</span><br>由於等邊三角形的三條邊長度都相等，即它的其中兩條邊長度也必定相等，所以具備了等腰的性質！
+              </div>
+            </div>
+
+            <!-- 題目二 -->
+            <div class="bg-white rounded-2xl border-2 border-[#4a3728] p-3 flex flex-col">
+              <div class="flex justify-between items-center">
+                <span class="bg-indigo-100 text-indigo-800 text-[10px] font-black px-2 py-0.5 rounded-md">判斷 2</span>
+                <div class="flex space-x-2">
+                  <button onclick="checkQ3(2, false, this)" class="cartoon-btn bg-[#55efc4] text-white text-xs font-black px-4 py-1.5 rounded-xl">⭕ 正確</button>
+                  <button onclick="checkQ3(2, true, this)" class="cartoon-btn bg-[#ff7675] text-white text-xs font-black px-4 py-1.5 rounded-xl">❌ 錯</button>
+                </div>
+              </div>
+              <p class="font-extrabold text-sm text-[#4a3728] mt-2">「所有等腰三角形皆是等邊三角形。」</p>
+              
+              <div id="q3-2-explanation" class="hidden mt-3 bg-rose-50 p-2 rounded-lg border border-rose-200 text-[11px] text-[#d63031] font-bold leading-relaxed flex flex-col items-center">
+                <p id="q3-2-text" class="text-center"></p>
+                <!-- 反例圖：10, 10, 5 的等腰 -->
+                <svg id="q3-2-svg" class="hidden w-32 h-16 mt-2" viewBox="0 0 100 60">
+                  <polygon points="50,5 20,50 80,50" fill="#fee2e2" stroke="#4a3728" stroke-width="2.5" />
+                  <line x1="31" y1="26" x2="39" y2="29" stroke="#4a3728" stroke-width="2" />
+                  <line x1="61" y1="29" x2="69" y2="26" stroke="#4a3728" stroke-width="2" />
+                  <text x="25" y="27" font-size="7" font-weight="black" fill="#ff7675">10cm</text>
+                  <text x="65" y="27" font-size="7" font-weight="black" fill="#ff7675">10cm</text>
+                  <text x="48" y="47" font-size="7" font-weight="black" fill="#64748b">5cm</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ==================== STEP 4 內容：等腰直角 ⊂ 等腰 ==================== -->
+        <div id="content-step-4" class="w-full hidden flex flex-col md:flex-row items-center justify-around gap-6">
+          <div class="space-y-4 w-full md:w-1/2">
+            <div class="bg-slate-50 p-3 rounded-2xl border-2 border-[#4a3728] flex flex-col items-center">
+              <span class="text-[10px] font-black text-slate-400 mb-1">📐 等腰直角：有一個直角 ＋ 兩邊相等</span>
+              <svg class="w-24 h-24" viewBox="0 0 100 100">
+                <polygon points="20,15 20,80 85,80" fill="#fef3c7" stroke="#4a3728" stroke-width="3" />
+                <polygon points="20,72 28,72 28,80" fill="none" stroke="#4a3728" stroke-width="1.5" />
+                <line x1="16" y1="47.5" x2="24" y2="47.5" stroke="#4a3728" stroke-width="2" />
+                <line x1="52.5" y1="76" x2="52.5" y2="84" stroke="#4a3728" stroke-width="2" />
+                <text x="50" y="95" text-anchor="middle" font-size="8" fill="#4a3728" font-weight="black">等腰直角三角形</text>
+              </svg>
+            </div>
+            
+            <button id="btn-show-table-4" onclick="revealTable(4)" class="cartoon-btn w-full bg-[#ffeaa7] text-[#4a3728] text-xs font-black py-3 rounded-xl">
+              📊 展開「等腰直角 vs 等腰」性質對比表
+            </button>
+
+            <div id="table-container-4" class="hidden">
+              <table class="w-full text-[11px] text-left border-2 border-[#4a3728] rounded-xl overflow-hidden shadow-sm">
+                <thead class="bg-[#f1f2f6] text-[#4a3728] font-black border-b-2 border-[#4a3728]">
+                  <tr>
+                    <th class="p-1 border-r border-[#4a3728]">性質</th>
+                    <th class="p-1 border-r border-[#4a3728] text-center">等腰</th>
+                    <th class="p-1 text-center bg-amber-50">等腰直角</th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-700 font-bold">
+                  <tr class="border-b border-[#4a3728]">
+                    <td class="p-1 border-r border-[#4a3728]">有兩條邊長度相等</td>
+                    <td class="p-1 border-r border-[#4a3728] text-center text-emerald-600 font-extrabold">✓</td>
+                    <td class="p-1 text-center text-emerald-600 font-extrabold bg-amber-50/50">✓</td>
+                  </tr>
+                  <tr>
+                    <td class="p-1 border-r border-[#4a3728]">具有一個直角</td>
+                    <td class="p-1 border-r border-[#4a3728] text-center text-slate-400">不一定</td>
+                    <td class="p-1 text-center text-emerald-600 font-extrabold bg-amber-50/50">✓</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="bg-amber-50 p-2 rounded-xl border-2 border-dashed border-amber-300 text-center mt-2">
+                <p class="text-[10px] font-bold text-slate-700">
+                  <span class="text-indigo-600 font-black">小結：所有等腰直角三角形皆是等腰三角形！</span>
+                </p>
+                <button onclick="animateIsoRightToVenn()" class="cartoon-btn bg-[#ffde6a] text-[10px] font-black px-4 py-1 mt-1 rounded-xl">
+                  拖拽歸位：滑入大圈！ ⊂
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="step4-venn-area" class="hidden w-full flex justify-center items-center py-1">
+            <div class="relative w-64 h-44 flex justify-center items-center bg-[#fafaf5] rounded-2xl border-4 border-[#4a3728] shadow-inner overflow-hidden">
+              <div class="absolute w-48 h-32 rounded-full bg-amber-100/50 border-4 border-amber-500 flex items-start justify-center pt-2">
+                <span class="text-[10px] font-black text-amber-950">等腰三角形 (大圈)</span>
+              </div>
+              <div class="absolute w-16 h-16 rounded-full bg-white border-2 border-emerald-400 flex items-center justify-center shadow-sm" style="transform: translate(-30px, 20px);">
+                <span class="text-[9px] font-black text-slate-400 text-center">等邊<br>三角形</span>
+              </div>
+              <div id="venn-isoright-circle" class="absolute w-16 h-16 rounded-full bg-white border-4 border-amber-400 flex items-center justify-center shadow-md venn-transition animate-bounce" style="transform: translate(60px, 40px);">
+                <span class="text-[9px] font-black text-amber-700 text-center">等腰直角<br>三角形</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 5 內容：鞏固二 判斷題 ==================== -->
+        <div id="content-step-5" class="w-full hidden flex flex-col items-center justify-center space-y-4">
+          <div class="w-full bg-[#fef3c7] border-4 border-[#ffde6a] rounded-2xl p-2.5 text-center cartoon-border">
+            <h4 class="font-black text-xs text-[#4a3728]">
+              🌟 雙重特徵大挑戰：請評判以下題目是否正確？
+            </h4>
+          </div>
+
+          <!-- 與第三部分完全一致的獨立展開卡片風格 -->
+          <div class="w-full max-w-lg grid grid-cols-1 gap-3 text-xs">
+            
+            <!-- 題目一 -->
+            <div class="bg-white rounded-2xl border-2 border-[#4a3728] p-3 flex flex-col">
+              <div class="flex justify-between items-center">
+                <span class="bg-amber-100 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-md">句子 1</span>
+                <div class="flex space-x-2">
+                  <button onclick="checkQ5(1, true, this)" class="cartoon-btn bg-[#55efc4] text-white text-[11px] font-black px-3 py-1 rounded-lg">⭕ 正確</button>
+                  <button onclick="checkQ5(1, false, this)" class="cartoon-btn bg-[#ff7675] text-white text-[11px] font-black px-3 py-1 rounded-lg">❌ 錯</button>
+                </div>
+              </div>
+              <p class="font-extrabold text-xs text-[#4a3728] mt-1.5">「所有等腰直角三角形皆是等腰三角形。」</p>
+              
+              <div id="q5-1-explanation" class="hidden mt-2 bg-emerald-50 p-2 rounded-lg border border-emerald-200 text-[11px] text-emerald-800 font-bold leading-relaxed text-center">
+                🟢 答對了！由於等腰直角三角形的直角邊（即兩條邊）長度相等，所以它必然具備了等腰三角形的核心性質。
+              </div>
+            </div>
+
+            <!-- 題目二 -->
+            <div class="bg-white rounded-2xl border-2 border-[#4a3728] p-3 flex flex-col">
+              <div class="flex justify-between items-center">
+                <span class="bg-amber-100 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-md">句子 2</span>
+                <div class="flex space-x-2">
+                  <button onclick="checkQ5(2, false, this)" class="cartoon-btn bg-[#55efc4] text-white text-[11px] font-black px-3 py-1 rounded-lg">⭕ 正確</button>
+                  <button onclick="checkQ5(2, true, this)" class="cartoon-btn bg-[#ff7675] text-white text-[11px] font-black px-3 py-1 rounded-lg">❌ 錯</button>
+                </div>
+              </div>
+              <p class="font-extrabold text-xs text-[#4a3728] mt-1.5">「等腰三角形必定有直角。」</p>
+              
+              <div id="q5-2-explanation" class="hidden mt-2 bg-rose-50 p-2 rounded-lg border border-rose-200 text-[11px] text-[#d63031] font-bold leading-relaxed flex flex-col items-center">
+                <p id="q5-2-text" class="text-center"></p>
+                <svg id="q5-2-svg" class="hidden w-28 h-16 mt-1" viewBox="0 0 100 60">
+                  <polygon points="50,5 20,50 80,50" fill="#fee2e2" stroke="#4a3728" stroke-width="2.5" />
+                  <line x1="31" y1="26" x2="39" y2="29" stroke="#4a3728" stroke-width="2" />
+                  <line x1="61" y1="29" x2="69" y2="26" stroke="#4a3728" stroke-width="2" />
+                </svg>
+                <span id="q5-2-desc" class="hidden text-[9px] text-[#d63031] font-bold mt-1">反例：這是一個沒有直角的銳角等腰三角形</span>
+              </div>
+            </div>
+
+            <!-- 題目三 -->
+            <div class="bg-white rounded-2xl border-2 border-[#4a3728] p-3 flex flex-col">
+              <div class="flex justify-between items-center">
+                <span class="bg-amber-100 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-md">句子 3</span>
+                <div class="flex space-x-2">
+                  <button onclick="checkQ5(3, true, this)" class="cartoon-btn bg-[#55efc4] text-white text-[11px] font-black px-3 py-1 rounded-lg">⭕ 正確</button>
+                  <button onclick="checkQ5(3, false, this)" class="cartoon-btn bg-[#ff7675] text-white text-[11px] font-black px-3 py-1 rounded-lg">❌ 錯</button>
+                </div>
+              </div>
+              <p class="font-extrabold text-xs text-[#4a3728] mt-1.5">「所有等腰直角和等邊三角形皆是等腰三角形。」</p>
+              
+              <div id="q5-3-explanation" class="hidden mt-2 bg-emerald-50 p-2 rounded-lg border border-emerald-200 text-[11px] text-emerald-800 font-bold leading-relaxed flex flex-col items-center">
+                <p id="q5-3-text" class="text-center"></p>
+                <div id="q5-3-svgs" class="hidden flex-row justify-center gap-4 mt-2">
+                  <div class="flex flex-col items-center">
+                    <svg viewBox="0 0 100 80" class="w-16 h-14">
+                      <polygon points="50,10 20,65 80,65" fill="#e0f2fe" stroke="#4a3728" stroke-width="2.5" />
+                      <line x1="31" y1="36" x2="39" y2="39" stroke="#4a3728" stroke-width="2" />
+                      <line x1="61" y1="39" x2="69" y2="36" stroke="#4a3728" stroke-width="2" />
+                    </svg>
+                    <span class="text-[8px] text-slate-600 font-bold mt-1">等邊有兩邊相等</span>
+                  </div>
+                  <div class="flex flex-col items-center">
+                    <svg viewBox="0 0 100 80" class="w-16 h-14">
+                      <polygon points="20,10 20,70 80,70" fill="#fef3c7" stroke="#4a3728" stroke-width="2.5" />
+                      <polygon points="20,62 28,62 28,70" fill="none" stroke="#4a3728" stroke-width="1.5" />
+                      <line x1="16" y1="40" x2="24" y2="40" stroke="#4a3728" stroke-width="2" />
+                      <line x1="50" y1="66" x2="50" y2="74" stroke="#4a3728" stroke-width="2" />
+                    </svg>
+                    <span class="text-[8px] text-slate-600 font-bold mt-1">等腰直角也有</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- ==================== STEP 6 內容：總結樹狀圖與歌謠 ==================== -->
+        <div id="content-step-6" class="w-full hidden flex flex-col items-center space-y-4">
+          
+          <div class="w-full bg-[#e0f2fe] border-4 border-[#0284c7] rounded-2xl p-3 text-center cartoon-border">
+            <h4 class="font-black text-sm text-[#0369a1] flex items-center justify-center">
+              <span>🗣️</span> <span class="ml-1">我們一起大聲讀出「圖形密碼」！</span>
+            </h4>
+            <p class="font-extrabold text-sm text-slate-800 mt-2 bg-white p-2 rounded-xl leading-relaxed shadow-sm">
+              「所有等邊三角形皆是等腰三角形！<br>
+              所有等腰直角三角形皆是等腰三角形！」
+            </p>
+          </div>
+
+          <!-- 家族樹狀分層圖 -->
+          <div class="w-full max-w-md bg-white p-4 rounded-3xl border-4 border-[#4a3728] shadow-sm flex flex-col items-center relative">
+            <span class="text-[10px] font-black text-slate-400 absolute top-2 right-3">樹狀圖表達 🌳</span>
+            
+            <div class="bg-[#ffde6a] border-2 border-[#4a3728] px-4 py-1.5 rounded-xl font-black text-xs">
+              三角形家族
+            </div>
+
+            <svg class="w-48 h-6" viewBox="0 0 100 20">
+              <line x1="50" y1="0" x2="50" y2="20" stroke="#4a3728" stroke-width="2" />
+            </svg>
+
+            <div class="bg-emerald-100 border-2 border-[#4a3728] px-4 py-1.5 rounded-xl font-black text-xs shadow-sm">
+              等腰三角形 (大圈)
+            </div>
+
+            <svg class="w-64 h-8" viewBox="0 0 200 20">
+              <path d="M100,0 L100,8 L40,8 L40,20 M100,8 L160,8 L160,20" fill="none" stroke="#4a3728" stroke-width="2" />
+            </svg>
+
+            <div class="flex justify-between w-full px-6 gap-4">
+              <div class="bg-white border-2 border-[#4a3728] px-3 py-1.5 rounded-xl font-black text-[10px] text-center w-1/2">
+                等邊三角形
+              </div>
+              <div class="bg-white border-2 border-[#4a3728] px-3 py-1.5 rounded-xl font-black text-[10px] text-center w-1/2">
+                等腰直角三角形
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full bg-[#f6faf6] border-2 border-dashed border-emerald-500 rounded-xl p-2 text-center">
+            <p class="text-[11px] font-bold text-[#4a3728]">
+              🌟 下一節課預告：等腰直角三角形和「直角三角形」家族之間，是不是還藏著另一段隱藏關係呢？下課！
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- 底部控制 -->
+      <div class="border-t-4 border-[#4a3728] pt-3 mt-4 flex justify-between items-center bg-white z-10">
+        <div id="toast-message" class="text-xs text-[#4a3728] font-black">
+          💡 點擊上方的三角形圖形，開啟第一個配對遊戲吧！
+        </div>
+        <div class="flex space-x-2">
+          <button onclick="prevStep()" class="cartoon-btn bg-[#f1f2f6] text-[#4a3728] text-xs font-black px-3 py-1.5 rounded-xl">上一步</button>
+          <button onclick="nextStep()" class="cartoon-btn bg-[#ffde6a] text-[#4a3728] text-xs font-black px-3 py-1.5 rounded-xl">下一步</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    let currentStep = 1;
+    const tips = [
+      "連連看正確後解鎖神秘挑戰信，點擊展開信紙。接著點擊「接受國王挑戰」以引入生活溫氏圖類比！",
+      "對比等腰與等邊性質。點擊「Q1」和「Q2」引導學生發現：等邊三角形滿足至少兩邊相等的條件。點擊「性質對比表」向學生展示實證，最後拖拽圈圈！",
+      "投票魔鬼陷阱題：等腰皆是等邊嗎？點選 X 會展示反例（底邊不等的等腰三角形），幫助答錯的小朋友糾正觀念。",
+      "比較等腰直角三角形與等腰三角形的特徵。點擊「展開性質對比表」得出結論：因為兩直角邊相等，所以等腰直角也是等腰三角形的一種。",
+      "鞏固二判斷題：考驗學生等多個包含關係的綜合邏輯，配合反例圖片幫助學生釐清觀念。每題皆可獨立展開！",
+      "總結本課：呈現分層樹狀分類圖，帶領全班朗讀口訣，完成三角形核心歸納。"
+    ];
+
+    const stepTitles = [
+      "第一部分：重溫與引起動機",
+      "第二部分：等邊三角形與等腰三角形",
+      "第三部分：抓出邏輯小魔鬼",
+      "第四部分：等腰直角與等腰三角形",
+      "第五部分：思維小飛躍",
+      "第六部分：三角形密碼大總結"
+    ];
+
+    const badges = [
+      "第一階段：引起動機",
+      "第二階段：新知探究",
+      "第三階段：鞏固與澄清",
+      "第四階段：關係類推",
+      "第五階段：邏輯拓展",
+      "第六階段：全課總結"
+    ];
+
+    function switchStep(stepNum) {
+      if (document.getElementById('table-container-2')) {
+        document.getElementById('table-container-2').classList.add('hidden');
+        document.getElementById('btn-show-table-2').classList.remove('hidden');
+      }
+      if (document.getElementById('table-container-4')) {
+        document.getElementById('table-container-4').classList.add('hidden');
+        document.getElementById('btn-show-table-4').classList.remove('hidden');
+      }
+
+      for (let i = 1; i <= 6; i++) {
+        const content = document.getElementById(`content-step-${i}`);
+        if (content) content.classList.add('hidden');
+        const btn = document.getElementById(`btn-step-${i}`);
+        if (btn) btn.className = "w-full text-left p-3 rounded-2xl border-2 border-[#4a3728] hover:bg-[#fff9db] transition-all";
+      }
+
+      const activeContent = document.getElementById(`content-step-${stepNum}`);
+      if (activeContent) activeContent.classList.remove('hidden');
+      const activeBtn = document.getElementById(`btn-step-${stepNum}`);
+      if (activeBtn) activeBtn.className = "w-full text-left p-3 rounded-2xl border-4 border-[#4a3728] bg-[#ffeaa7] transition-all";
+
+      currentStep = stepNum;
+      document.getElementById('panel-title').innerText = stepTitles[stepNum - 1];
+      document.getElementById('step-badge').innerText = badges[stepNum - 1];
+      document.getElementById('teaching-tip').innerText = tips[stepNum - 1];
+      document.getElementById('toast-message').innerText = `💡 當前處於 ${badges[stepNum - 1]}，請結合教案講稿進行試教。`;
+    }
+
+    function prevStep() {
+      if (currentStep > 1) switchStep(currentStep - 1);
+    }
+
+    function nextStep() {
+      if (currentStep < 6) switchStep(currentStep + 1);
+    }
+
+    // ==================== 第一部分：配對遊戲 ====================
+    let selectedShape = null;
+    let selectedShapeElement = null;
+    let selectedName = null;
+    let selectedNameElement = null;
+    let matchedCount = 0;
+
+    const correctPairs = {
+      'right-angle': 'right-angle',
+      'isosceles': 'isosceles',
+      'equilateral': 'equilateral',
+      'isosceles-right': 'isosceles-right',
+      'scalene': 'scalene'
+    };
+
+    function selectCard(type, value, element) {
+      if (element.classList.contains('bg-emerald-100') || element.classList.contains('border-emerald-500')) return;
+
+      if (type === 'shape') {
+        if (selectedShapeElement) {
+          selectedShapeElement.classList.remove('border-indigo-500', 'border-4');
+        }
+        selectedShape = value;
+        selectedShapeElement = element;
+        element.classList.add('border-indigo-500', 'border-4');
+      } else if (type === 'name') {
+        if (selectedNameElement) {
+          selectedNameElement.classList.remove('border-indigo-500', 'border-4');
+        }
+        selectedName = value;
+        selectedNameElement = element;
+        element.classList.add('border-indigo-500', 'border-4');
+      }
+
+      checkMatch();
+    }
+
+    function checkMatch() {
+      if (selectedShape && selectedName) {
+        if (correctPairs[selectedShape] === selectedName) {
+          matchedCount++;
+          document.getElementById('match-score').innerText = matchedCount;
+          createFireworks(selectedNameElement);
+
+          selectedShapeElement.classList.replace('bg-sky-50', 'bg-emerald-100');
+          selectedShapeElement.classList.replace('bg-rose-50', 'bg-emerald-100');
+          selectedShapeElement.classList.replace('bg-emerald-50', 'bg-emerald-100');
+          selectedShapeElement.classList.replace('bg-amber-50', 'bg-emerald-100');
+          selectedShapeElement.classList.replace('bg-purple-50', 'bg-emerald-100');
+          selectedShapeElement.classList.add('border-emerald-500', 'border-4');
+
+          selectedNameElement.classList.add('bg-emerald-100', 'border-emerald-500', 'border-4');
+
+          document.getElementById('toast-message').innerText = "🎉 嗚啦！配對正確！過關啦！";
+
+          selectedShape = null;
+          selectedShapeElement = null;
+          selectedName = null;
+          selectedNameElement = null;
+
+          if (matchedCount === 5) {
+            triggerChallengeUnlock();
+          }
+        } else {
+          selectedShapeElement.classList.add('shake', 'border-rose-500');
+          selectedNameElement.classList.add('shake', 'border-rose-500');
+          document.getElementById('toast-message').innerText = "😭 哎呀，拼錯了，再試一次吧！";
+
+          let tempShape = selectedShapeElement;
+          let tempName = selectedNameElement;
+
+          setTimeout(() => {
+            tempShape.classList.remove('shake', 'border-rose-500', 'border-4', 'border-indigo-500');
+            tempName.classList.remove('shake', 'border-rose-500', 'border-4', 'border-indigo-500');
+          }, 400);
+
+          selectedShape = null;
+          selectedShapeElement = null;
+          selectedName = null;
+          selectedNameElement = null;
+        }
+      }
+    }
+
+    function triggerChallengeUnlock() {
+      document.getElementById('game-container').classList.add('hidden');
+      document.getElementById('recap-story').classList.add('hidden');
+      document.getElementById('recap-match-bar').classList.add('hidden');
+      
+      document.getElementById('lock-status').innerHTML = "🔓 挑戰信已解鎖！";
+      document.getElementById('lock-status').classList.replace('text-[#ff7675]', 'text-emerald-500');
+      
+      document.getElementById('envelope-section').classList.remove('hidden');
+      document.getElementById('toast-message').innerText = "✉️ 恭喜！配對成功！快來開啟國王的挑戰信！";
+    }
+
+    function openLetter() {
+      document.getElementById('envelope').classList.add('hidden');
+      document.getElementById('letter-content').classList.remove('hidden');
+      document.getElementById('toast-message').innerText = "📜 信箋已展開！一起解密家族關係！";
+    }
+
+    function goToVennAnalogy() {
+      document.getElementById('envelope-section').classList.add('hidden');
+      document.getElementById('venn-analogy-section').classList.remove('hidden');
+      document.getElementById('toast-message').innerText = "🏫 點選「舉手回答：是！」模擬信班同學反饋！";
+    }
+
+    function triggerVennClass(active) {
+      const vennSmall = document.getElementById('venn-small');
+      const vennSmallText = document.getElementById('venn-small-text');
+      
+      if (active) {
+        vennSmall.style.transform = "translate(0px, 15px) scale(0.95)";
+        vennSmall.classList.remove('border-slate-300', 'border-dashed');
+        vennSmall.classList.add('border-emerald-400', 'bg-emerald-50', 'shadow-sm');
+        vennSmallText.innerText = "小三信班";
+        vennSmallText.className = "text-[10px] font-black text-emerald-800 text-center";
+        
+        document.getElementById('venn-follow-up').classList.remove('hidden');
+        document.getElementById('toast-message').innerText = "✅ 演示成功！大圈包裹小圈，這就叫溫氏圖。點擊左側【第二步】開始探索！";
+      }
+    }
+
+    function triggerVennClassWrong() {
+      document.getElementById('toast-message').innerText = "❌ 答錯啦，信班的所有同學當然都是真鐸的學生。再想想看！";
+    }
+
+    // ==================== 第二與第四部分 ====================
+    function highlightIsoSides() {
+      const left = document.getElementById('iso-left');
+      const right = document.getElementById('iso-right');
+      left.setAttribute('stroke', '#ff7675');
+      right.setAttribute('stroke', '#ff7675');
+      document.getElementById('property-row-1').className = "bg-rose-50 border-b border-[#4a3728] font-black";
+      document.getElementById('toast-message').innerText = "💡 兩條腰高亮！等腰三角形的核心就是「至少有兩條邊相等」。";
+      setTimeout(() => {
+        left.setAttribute('stroke', 'transparent');
+        right.setAttribute('stroke', 'transparent');
+      }, 2500);
+    }
+
+    function highlightEquiSides() {
+      const left = document.getElementById('equi-left');
+      const right = document.getElementById('equi-right');
+      const bottom = document.getElementById('equi-bottom');
+      left.setAttribute('stroke', '#54a0ff');
+      right.setAttribute('stroke', '#54a0ff');
+      bottom.setAttribute('stroke', '#54a0ff');
+      document.getElementById('equi-extra-cell').className = "p-1.5 text-center text-rose-500 font-black bg-amber-100 animate-pulse transition-colors";
+      document.getElementById('toast-message').innerText = "💡 三條邊都高亮！等邊三角形有三條邊相等，因此它絕對滿足『至少有兩條邊相等』的底線！";
+      setTimeout(() => {
+        left.setAttribute('stroke', 'transparent');
+        right.setAttribute('stroke', 'transparent');
+        bottom.setAttribute('stroke', 'transparent');
+      }, 2500);
+    }
+
+    function revealTable(step) {
+      document.getElementById(`table-container-${step}`).classList.remove('hidden');
+      document.getElementById(`btn-show-table-${step}`).classList.add('hidden');
+      document.getElementById('toast-message').innerText = "📊 性質對比表已展開！請老師引導學生觀察性質特徵。";
+    }
+
+    function animateEquiToIsoVenn() {
+      document.getElementById('step2-venn-area').classList.remove('hidden');
+      const equiCircle = document.getElementById('venn-equi-circle');
+      setTimeout(() => {
+        equiCircle.style.transform = "translate(0px, 12px) scale(0.95)";
+        document.getElementById('toast-message').innerText = "🎉 完美滑入！等腰三角形是大圈，等邊被完全包在裡面！";
+      }, 100);
+    }
+
+    function animateIsoRightToVenn() {
+      document.getElementById('step4-venn-area').classList.remove('hidden');
+      const isoRightCircle = document.getElementById('venn-isoright-circle');
+      setTimeout(() => {
+        isoRightCircle.style.transform = "translate(20px, 12px) scale(0.95)";
+        document.getElementById('toast-message').innerText = "🎉 完美歸位！等腰大圈圈內現在容納了等邊三角形和等腰直角三角形！";
+      }, 100);
+    }
+
+    // ==================== 鞏固判斷題 (第三部分) ====================
+    function checkQ3(qId, isCorrect, btn) {
+      const expDiv = document.getElementById(`q3-${qId}-explanation`);
+      
+      if (qId === 1) {
+        expDiv.classList.remove('hidden');
+        if (isCorrect) {
+          expDiv.innerHTML = `<span class="text-emerald-600 font-black">🟢 恭喜答對！</span><br>由於等邊三角形的三條邊長度都相等，即它的其中兩條邊長度也必定相等，所以具備了等腰的性質！`;
+          createFireworks(btn);
+        } else {
+          expDiv.innerHTML = `<span class="text-rose-500 font-black">🔴 哎呀，不對喔！請再想想。</span>`;
+        }
+      } else if (qId === 2) {
+        expDiv.classList.remove('hidden');
+        const textDiv = document.getElementById('q3-2-text');
+        const svgDiv = document.getElementById('q3-2-svg');
+        if (isCorrect) { // 原題為假，選錯即代表答對
+          textDiv.innerHTML = `🟢 恭喜答對！<br>不正確！等腰三角形只要兩邊相等，第三條邊可以跟它們不相等。請看下方反例！`;
+          svgDiv.classList.remove('hidden');
+          createFireworks(btn);
+        } else {
+          textDiv.innerHTML = `🔴 哎呀，不太正確喔！請看反例！`;
+          svgDiv.classList.remove('hidden');
+        }
+      }
+    }
+
+    // ==================== 鞏固判斷題 (第五部分：獨立彈出設計) ====================
+    function checkQ5(qId, isCorrect, btn) {
+      const expDiv = document.getElementById(`q5-${qId}-explanation`);
+      expDiv.classList.remove('hidden');
+
+      if (qId === 1) {
+        if (isCorrect) {
+          expDiv.innerHTML = "🟢 答對了！由於等腰直角三角形的直角邊（即兩條邊）長度相等，所以它必然具備了等腰三角形的核心性質。";
+          expDiv.className = "mt-2 bg-emerald-50 p-2 rounded-lg border border-emerald-200 text-[11px] text-emerald-800 font-bold leading-relaxed text-center";
+          createFireworks(btn);
+        } else {
+          expDiv.innerHTML = "🔴 哎呀，判斷錯了！等腰直角三角形也有兩條邊相等喔！";
+          expDiv.className = "mt-2 bg-rose-50 p-2 rounded-lg border border-rose-200 text-[11px] text-[#d63031] font-bold leading-relaxed text-center";
+        }
+      } 
+      
+      else if (qId === 2) {
+        const textDiv = document.getElementById('q5-2-text');
+        const svgDiv = document.getElementById('q5-2-svg');
+        const descDiv = document.getElementById('q5-2-desc');
+        
+        if (isCorrect) { // 原題為假
+          expDiv.className = "mt-2 bg-emerald-50 p-2 rounded-lg border border-emerald-200 text-[11px] text-emerald-800 font-bold leading-relaxed flex flex-col items-center";
+          textDiv.innerHTML = "🟢 答對了！等腰三角形不一定有直角，就像下方的普通等腰銳角三角形。";
+          svgDiv.classList.remove('hidden');
+          descDiv.classList.remove('hidden');
+          createFireworks(btn);
+        } else {
+          expDiv.className = "mt-2 bg-rose-50 p-2 rounded-lg border border-rose-200 text-[11px] text-[#d63031] font-bold leading-relaxed flex flex-col items-center";
+          textDiv.innerHTML = "🔴 答錯囉！請看下方反例，這個等腰三角形就沒有直角！";
+          svgDiv.classList.remove('hidden');
+          descDiv.classList.remove('hidden');
+        }
+      } 
+      
+      else if (qId === 3) {
+        const textDiv = document.getElementById('q5-3-text');
+        const svgsDiv = document.getElementById('q5-3-svgs');
+        
+        if (isCorrect) {
+          expDiv.className = "mt-2 bg-emerald-50 p-2 rounded-lg border border-emerald-200 text-[11px] text-emerald-800 font-bold leading-relaxed flex flex-col items-center";
+          textDiv.innerHTML = "🟢 正確！等腰直角和等邊三角形都滿足「至少有兩邊長度相等」的底線！";
+          svgsDiv.classList.remove('hidden');
+          svgsDiv.classList.add('flex');
+          createFireworks(btn);
+        } else {
+          expDiv.className = "mt-2 bg-rose-50 p-2 rounded-lg border border-rose-200 text-[11px] text-[#d63031] font-bold leading-relaxed flex flex-col items-center";
+          textDiv.innerHTML = "🔴 哎呀，判斷錯了！請看下方圖形，它們都有兩條邊相等喔！";
+          svgsDiv.classList.remove('hidden');
+          svgsDiv.classList.add('flex');
+        }
+      }
+    }
+
+    // ==================== 趣味煙花粒子特效 ====================
+    function createFireworks(target) {
+      const rect = target.getBoundingClientRect();
+      const parentRect = document.getElementById('canvas-area').getBoundingClientRect();
+      const x = rect.left - parentRect.left + rect.width / 2;
+      const y = rect.top - parentRect.top + rect.height / 2;
+
+      for (let i = 0; i < 16; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.innerText = ['✨', '⭐', '🎈', '🎉'][Math.floor(Math.random() * 4)];
+        particle.style.left = `${x}px`;
+        particle.style.top = `${y}px`;
+        
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 80 + 40;
+        particle.style.setProperty('--x', `${Math.cos(angle) * speed}px`);
+        particle.style.setProperty('--y', `${Math.sin(angle) * speed}px`);
+        
+        document.getElementById('canvas-area').appendChild(particle);
+        setTimeout(() => particle.remove(), 800);
+      }
+    }
+  </script>
+</body>
+</html>
+```
